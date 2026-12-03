@@ -1,3 +1,5 @@
+@file:OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
@@ -9,6 +11,20 @@ plugins {
     alias(libs.plugins.maven.publish)
 }
 
+val composeCompilerOptIns = listOf(
+    "-opt-in=kotlin.ExperimentalUnsignedTypes",
+    "-opt-in=kotlinx.coroutines.FlowPreview",
+    "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
+    "-opt-in=kotlinx.coroutines.InternalCoroutinesApi",
+    "-opt-in=androidx.compose.animation.ExperimentalAnimationApi",
+    "-opt-in=androidx.compose.material.ExperimentalMaterialApi",
+    "-opt-in=androidx.compose.runtime.ExperimentalComposeApi",
+    "-opt-in=androidx.compose.ui.ExperimentalComposeUiApi",
+    "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
+    "-opt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi",
+    "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api"
+)
+
 compose.resources {
     publicResClass = true
     packageOfResClass = "com.wanted.android.wanted.design.resources"
@@ -19,22 +35,19 @@ kotlin {
         publishLibraryVariants("release")
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
-            freeCompilerArgs.addAll(
-                listOf(
-                    "-opt-in=kotlin.ExperimentalUnsignedTypes",
-                    "-opt-in=kotlinx.coroutines.FlowPreview",
-                    "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
-                    "-opt-in=kotlinx.coroutines.InternalCoroutinesApi",
-                    "-opt-in=androidx.compose.animation.ExperimentalAnimationApi",
-                    "-opt-in=androidx.compose.material.ExperimentalMaterialApi",
-                    "-opt-in=androidx.compose.runtime.ExperimentalComposeApi",
-                    "-opt-in=androidx.compose.ui.ExperimentalComposeUiApi",
-                    "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
-                    "-opt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi",
-                    "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api"
-                )
-            )
+            freeCompilerArgs.addAll(composeCompilerOptIns)
         }
+    }
+
+    jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+            freeCompilerArgs.addAll(composeCompilerOptIns)
+        }
+    }
+
+    wasmJs {
+        browser()
     }
 
     iosX64()
@@ -44,14 +57,14 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(compose.runtime)
-                implementation(compose.foundation)
-                implementation(compose.material3)
-                implementation(compose.ui)
-                implementation(libs.compose.components.resources)
-                implementation(libs.compottie)
-                implementation(libs.coil.compose)
-                implementation(libs.coil.network.ktor3)
-            }
+            implementation(compose.foundation)
+            implementation(compose.material3)
+            implementation(compose.ui)
+            implementation(libs.compose.components.resources)
+            implementation(libs.compottie)
+            implementation(libs.coil.compose)
+            implementation(libs.coil.network.ktor3)
+        }
 
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -69,6 +82,18 @@ kotlin {
             implementation(libs.google.material)
 
             implementation(libs.ktor.client.android)
+        }
+
+        val jvmMain by getting {
+            dependencies {
+                implementation(libs.ktor.client.okhttp)
+            }
+        }
+
+        val wasmJsMain by getting {
+            dependencies {
+                implementation(libs.ktor.client.js)
+            }
         }
 
         val iosX64Main by getting {
