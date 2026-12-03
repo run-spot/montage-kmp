@@ -1,9 +1,12 @@
-# 🎨 Montage Android
+# 🎨 Montage
 
-**A Modern Android Design System Built with Jetpack Compose**
+**A Modern Multiplatform Design System Built with Compose**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
+[![iOS](https://img.shields.io/badge/Platform-iOS-blue.svg)](https://developer.apple.com/ios/)
+[![Desktop JVM](https://img.shields.io/badge/Platform-Desktop%20(JVM)-orange.svg)](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)
+[![Web Wasm](https://img.shields.io/badge/Platform-Web%20(Wasm)-purple.svg)](https://kotlinlang.org/docs/wasm-overview.html)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0-blue.svg)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Latest-brightgreen.svg)](https://developer.android.com/jetpack/compose)
 
@@ -11,7 +14,7 @@
 
 ## ✨ Introduction
 
-**Montage Android** is a **Jetpack Compose-based design system library** developed by Wanted.
+**Montage** is a **Compose Multiplatform-based design system library** developed by Wanted.
 It is designed to ensure consistent UI/UX and boost productivity, providing components used in real production environments.
 
 > Wanted's Mission —
@@ -38,12 +41,14 @@ It is designed to ensure consistent UI/UX and boost productivity, providing comp
 * Android API Level 26+
 * Kotlin 2.0+
 * Jetpack Compose
+* Supported targets: Android, iOS, Desktop (JVM 17+), and Web (Wasm)
 
 ---
 
 ## 📦 Installation
 
 Montage is distributed via **Maven Central**.
+Use the same dependency in Android, iOS, Desktop (JVM), and Web (Wasm) source sets.
 
 ### 1️⃣ Add Maven Central Repository
 
